@@ -42,7 +42,10 @@ Chat messages and host records follow workspace retention settings.
 
 Use Node.js 24.12+ and set AIDES_COMPONENT_CLI to the absolute path of the
 reviewed components checkout's cli/index.mts. Keep the workflow revision
-pinned. Test an unreleased host change with matching local tools first.
+pinned. This development build needs the host v1 tools with the 0.8.0
+compatibility floor. The inherited workflow still requires 0.9.0 and must
+be repinned to the reviewed tools revision once it is available upstream.
+Run the local checks below with matching tools before release.
 
 ~~~sh
 for check in inspect validate locales test
@@ -75,3 +78,17 @@ English is the source and fallback. Simplified Chinese covers both pages.
 The native system formatter resolves the ui.system.* keys dynamically.
 Check normal, empty, denied and error previews for both pages, then test
 visibility, revocation and device selection in a disposable workspace.
+
+For an opt-in integration check, use an absolute path to an isolated debug
+AidesServer with system v1 and a local test build of the matching CLI.
+
+~~~sh
+node scripts/isolated.mjs dist/system-monitor-1.0.0.zip --wait-for-expiry
+~~~
+
+This launches a temporary loopback server. It pairs two synthetic identities,
+reads aggregate system counters on the local Mac, supplies synthetic readings
+for the peer and uses no file grants. It verifies replay denial, an unanswered
+probe, revoked and renewed grants, a failed install, and disabled bindings
+after a local test upgrade and rollback. The expiry option additionally waits
+for the peer registration to become stale. No signed catalog is contacted.

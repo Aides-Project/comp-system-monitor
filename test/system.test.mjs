@@ -1,6 +1,8 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
+import {readFileSync,writeFileSync,mkdtempSync,cpSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
 import {execFileSync} from 'node:child_process'
 import manifest from '../component/component.json' with {type:'json'}
 import connector from '../component/connector/system.json' with {type:'json'}
@@ -27,7 +29,7 @@ test('The Skill uses the selected connector once and identifies the device role 
   assert.deepEqual(skill.requires,['connector:system'])
   const body = readFileSync(new URL('../component/'+skill.entry,import.meta.url),'utf8')
   for (const rule of ['system.sample once with {}','device role','UTC timestamp','windowMs',
-                     'explicit sharing','Never switch','never\nzero']) assert.ok(body.includes(rule))
+                     'explicit sharing','Never switch','never zero']) assert.ok(body.replace(/\s+/g,' ').includes(rule))
 })
 
 test('Caller, device, bounds and output disclosure contracts', {skip:!process.env.AIDES_COMPONENT_CLI}, () => {
@@ -37,3 +39,31 @@ test('Caller, device, bounds and output disclosure contracts', {skip:!process.en
   assert.equal(result.cases,cases.length)
   assert.equal(cases.filter(c=>c.expect==='deny').length,20)
 })
+
+test('Packaging blocks unsupported versions, missing scope, expanded callers and writes',
+  {skip:!process.env.AIDES_COMPONENT_CLI}, t=>{
+    const dir=mkdtempSync(join(tmpdir(),'monitor-contract-'))
+    t.after(()=>rmSync(dir,{recursive:true,force:true}))
+    const root=join(dir,'component')
+    cpSync(new URL('../component/',import.meta.url),root,{recursive:true})
+    const path=join(root,'connector/system.json')
+    const edits=[
+      op=>op.execution.version=2,
+      op=>op.resources=[],
+      op=>op.availability.push('automation'),
+      op=>op.effects.push('update')
+    ]
+    const compile=()=>execFileSync(process.execPath,[process.env.AIDES_COMPONENT_CLI,
+      'package',root,dir,'--json'],{stdio:'pipe'})
+    for(const edit of edits){
+      const copy=structuredClone(connector)
+      edit(copy.operations[0])
+      writeFileSync(path,JSON.stringify(copy))
+      assert.throws(compile,err=>err.status===1 && JSON.parse(err.stderr).ok===false)
+    }
+    writeFileSync(path,JSON.stringify(connector))
+    writeFileSync(join(root,'component.json'),JSON.stringify({...manifest,minAidesVersion:'0.7.3'}))
+    assert.throws(compile,err=>err.status===1 && JSON.parse(err.stderr).ok===false)
+    writeFileSync(join(root,'component.json'),JSON.stringify(manifest))
+    assert.equal(JSON.parse(compile()).id,'system-monitor')
+  })
