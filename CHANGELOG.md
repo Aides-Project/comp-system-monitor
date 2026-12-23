@@ -1,12 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.0 · Unreleased
 
-- Set the host v1 example minimum to Aides 0.8.0 and document capability negotiation.
-- Add an optional scoped host contract with caller, shape and packaging tests.
-- Pin host v1 tooling for checks and releases. Preserve the original Skill archive.
-- Document isolated host checks, caller restrictions and typed native controls.
-
-## 1.0.0
-
-- Add the Edit prose Skill and a synthetic preservation example.
+- Read CPU, memory and startup volume metrics for one authorized Mac in Chat.
+- Require Aides 0.8.0 and host system v1. No previous data to migrate.

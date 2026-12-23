@@ -1,0 +1,41 @@
+{
+  "resources": [{"id":"startup","type":"device"}],
+  "operations": [
+    {
+      "id":"sample",
+      "name":"Check system resources",
+      "description":"Read aggregate CPU, memory and startup volume usage from the selected Mac once. Report its role, timestamp and CPU interval. Missing values are unavailable.",
+      "keywords":["CPU", "memory pressure", "startup volume", "内存压力", "启动卷"],
+      "examples":["How much disk space is available on the selected Mac?", "这台 Mac 的 CPU 和内存占用如何？"],
+      "input":{"type":"object","properties":{},"additionalProperties":false},
+      "output":{
+        "type":"object","required":["items"],"additionalProperties":false,
+        "properties":{
+          "items":{
+            "type":"array","minItems":1,"maxItems":12,
+            "items":{
+              "type":"object","additionalProperties":false,
+              "required":["device","timestamp","cpuStatus","pressure"],
+              "properties":{
+                "device":{"type":"string","enum":["host","paired"]},
+                "timestamp":{"type":"string","format":"date-time","maxLength":20},
+                "cpuStatus":{"type":"string","enum":["collecting","ready","unavailable"]},
+                "cpuPercent":{"type":"integer","minimum":0,"maximum":100},
+                "windowMs":{"type":"integer","minimum":1000,"maximum":30000},
+                "memoryUsedBytes":{"type":"integer","minimum":0,"maximum":9007199254740991},
+                "memoryTotalBytes":{"type":"integer","minimum":0,"maximum":9007199254740991},
+                "pressure":{"type":"string","enum":["normal","warning","critical","unavailable"]},
+                "volumeUsedBytes":{"type":"integer","minimum":0,"maximum":9007199254740991},
+                "volumeAvailableBytes":{"type":"integer","minimum":0,"maximum":9007199254740991}
+              }
+            }
+          }
+        }
+      },
+      "effects":["read"],
+      "resources":["startup"],
+      "availability":["agent","view","widget"],
+      "execution":{"adapter":"host","capability":"system","action":"sample","version":1}
+    }
+  ]
+}
