@@ -6,12 +6,56 @@
   "minAidesVersion": "0.8.0",
   "description": "Check CPU, memory pressure and startup volume space on a selected Mac.",
   "license": "MIT",
-  "keywords": ["CPU", "memory", "disk space", "系统监视器", "内存压力", "磁盘空间"],
+  "keywords": [
+    "CPU",
+    "memory",
+    "disk space",
+    "系统监视器",
+    "内存压力",
+    "磁盘空间"
+  ],
   "connectors": [
-    {"id":"system","name":"Selected Mac","entry":"connector/system.json"}
+    {
+      "id": "system",
+      "name": "Selected Mac",
+      "entry": "connector/system.json"
+    }
   ],
   "skills": [
-    {"id":"report","name":"Check system resources","entry":"skills/report/SKILL.md","requires":["connector:system"],
-      "aliases":["Check CPU usage", "Check free space", "检查系统资源", "查看内存压力", "查看磁盘可用空间"]}
+    {
+      "id": "report",
+      "name": "Check system resources",
+      "entry": "skills/report/SKILL.md",
+      "requires": [
+        "connector:system"
+      ],
+      "aliases": [
+        "Check CPU usage",
+        "Check free space",
+        "检查系统资源",
+        "查看内存压力",
+        "查看磁盘可用空间"
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "overview",
+      "name": "Resource overview",
+      "entry": "views/overview.json",
+      "requires": [
+        "connector:system"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "summary",
+      "name": "System snapshot",
+      "entry": "widgets/summary.json",
+      "requires": [
+        "connector:system"
+      ]
+    }
   ]
 }

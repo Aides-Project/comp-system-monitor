@@ -1,0 +1,63 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:widget.summary.name",
+  "target": "overview",
+  "accessibility": "@l10n:widget.summary.access",
+  "emptyState": "@l10n:widget.summary.empty",
+  "errorState": "@l10n:widget.summary.error",
+  "dataSources": [
+    {
+      "id": "samples",
+      "operation": "sample",
+      "name": "@l10n:source.sample"
+    }
+  ],
+  "actions": [],
+  "layout": [
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "badge",
+          "source": "samples",
+          "fields": [
+            "device"
+          ],
+          "columns": {
+            "device": {
+              "label": "@l10n:metric.device"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "source": "samples",
+          "fields": [
+            "timestamp"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "stat",
+          "source": "samples",
+          "title": "@l10n:metric.cpuPercent",
+          "fields": [
+            "cpuPercent"
+          ]
+        },
+        {
+          "type": "stat",
+          "source": "samples",
+          "title": "@l10n:metric.pressure",
+          "fields": [
+            "pressure"
+          ]
+        }
+      ]
+    }
+  ]
+}

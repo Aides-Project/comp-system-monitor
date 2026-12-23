@@ -19,3 +19,8 @@ conflict checks, verification and rollback first.
 
 Publish only with separate explicit permission through the official signed
 catalog. A tag, a fork or a matching component ID grants no privileges.
+
+Use presentation 4, one samples data source per page, no actions and no
+package timers. Keep locales/en.json complete. Include the eight dynamic
+ui.system.* keys in translations. Check the Widget target and accessible
+labels in English and Simplified Chinese with narrow widths and large type.

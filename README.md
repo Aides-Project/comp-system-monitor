@@ -58,3 +58,20 @@ node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
 Use the verified ZIP only in an isolated debug workspace. Test two Areas,
 a host and a paired Mac with independent grants. Confirm revocation, stale
 selection and unavailable capabilities stop access without fallback.
+
+## Resource overview and System snapshot
+
+Attach each page to the same connector as the Skill. The overview shows the
+latest reading and up to 12 samples from the last two minutes, newest first.
+It refreshes every 5 seconds while visible. The Widget shows a single sample
+every 15 seconds while visible and opens the overview. The host schedules
+reads and stops on error, loss of visibility or revocation. The trend is
+temporary and a previous sample can remain in memory until host eviction.
+The display uses local time and decimal GB (one billion bytes). A dash marks
+a missing value. The CPU interval is the measured time between counters and
+can differ from the refresh interval.
+
+English is the source and fallback. Simplified Chinese covers both pages.
+The native system formatter resolves the ui.system.* keys dynamically.
+Check normal, empty, denied and error previews for both pages, then test
+visibility, revocation and device selection in a disposable workspace.

@@ -1,0 +1,157 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.overview.name",
+  "accessibility": "@l10n:view.overview.access",
+  "emptyState": "@l10n:view.overview.empty",
+  "errorState": "@l10n:view.overview.error",
+  "dataSources": [
+    {
+      "id": "samples",
+      "operation": "sample",
+      "name": "@l10n:source.sample"
+    }
+  ],
+  "actions": [],
+  "layout": [
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "badge",
+          "source": "samples",
+          "fields": [
+            "device"
+          ],
+          "columns": {
+            "device": {
+              "label": "@l10n:metric.device"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "source": "samples",
+          "fields": [
+            "timestamp"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "stat",
+          "source": "samples",
+          "title": "@l10n:metric.cpuPercent",
+          "fields": [
+            "cpuPercent"
+          ]
+        },
+        {
+          "type": "stat",
+          "source": "samples",
+          "title": "@l10n:metric.windowMs",
+          "fields": [
+            "windowMs"
+          ]
+        },
+        {
+          "type": "stat",
+          "source": "samples",
+          "title": "@l10n:metric.pressure",
+          "fields": [
+            "pressure"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "stat",
+          "source": "samples",
+          "title": "@l10n:metric.memoryUsedBytes",
+          "fields": [
+            "memoryUsedBytes"
+          ]
+        },
+        {
+          "type": "stat",
+          "source": "samples",
+          "title": "@l10n:metric.memoryTotalBytes",
+          "fields": [
+            "memoryTotalBytes"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "stat",
+          "source": "samples",
+          "title": "@l10n:metric.volumeUsedBytes",
+          "fields": [
+            "volumeUsedBytes"
+          ]
+        },
+        {
+          "type": "stat",
+          "source": "samples",
+          "title": "@l10n:metric.volumeAvailableBytes",
+          "fields": [
+            "volumeAvailableBytes"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "@l10n:trend.title",
+      "source": "samples",
+      "fields": [
+        "timestamp",
+        "cpuPercent",
+        "windowMs",
+        "memoryUsedBytes",
+        "pressure",
+        "volumeAvailableBytes"
+      ],
+      "columns": {
+        "timestamp": {
+          "label": "@l10n:metric.timestamp"
+        },
+        "cpuPercent": {
+          "label": "@l10n:metric.cpuPercent"
+        },
+        "windowMs": {
+          "label": "@l10n:metric.windowMs"
+        },
+        "memoryUsedBytes": {
+          "label": "@l10n:metric.memoryUsedBytes"
+        },
+        "pressure": {
+          "label": "@l10n:metric.pressure"
+        },
+        "volumeAvailableBytes": {
+          "label": "@l10n:metric.volumeAvailableBytes"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:trend.interval"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:trend.help"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:trend.units"
+    }
+  ]
+}
