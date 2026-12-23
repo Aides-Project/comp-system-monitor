@@ -43,8 +43,7 @@ Chat messages and host records follow workspace retention settings.
 Use Node.js 24.12+ and set AIDES_COMPONENT_CLI to the absolute path of the
 reviewed components checkout's cli/index.mts. Keep the workflow revision
 pinned. This development build needs the host v1 tools with the 0.8.0
-compatibility floor. The inherited workflow still requires 0.9.0 and must
-be repinned to the reviewed tools revision once it is available upstream.
+compatibility floor. Both workflows use the same reviewed tools revision.
 Run the local checks below with matching tools before release.
 
 ~~~sh
