@@ -12,7 +12,7 @@
   "ui.system.host": "工作区主机",
   "ui.system.paired": "配对的 Mac",
   "metric.device": "设备",
-  "metric.timestamp": "本地时间",
+  "metric.timestamp": "采样时间",
   "metric.cpuPercent": "CPU",
   "metric.windowMs": "CPU 采样间隔",
   "metric.pressure": "内存压力",
@@ -23,7 +23,7 @@
   "source.sample": "系统资源",
   "view.overview.name": "资源概览",
   "view.overview.access": "所选 Mac 的 CPU、内存和启动卷最新读数及近期变化",
-  "view.overview.empty": "请在此领域选择已授权的 Mac，查看首次采样结果。",
+  "view.overview.empty": "暂无采样结果。请检查此领域所选的 Mac 及其系统资源授权。",
   "view.overview.error": "采样已暂停。请检查所选 Mac 的连接和系统资源授权后重试。",
   "trend.title": "近期读数 · 最新在前",
   "trend.interval": "页面可见时每 5 秒刷新，显示近 2 分钟内最多 12 次读数。",
@@ -32,5 +32,20 @@
   "widget.summary.name": "系统快照",
   "widget.summary.access": "所选 Mac 最新的 CPU 使用率与内存压力",
   "widget.summary.empty": "请选择要监测的 Mac。",
-  "widget.summary.error": "请检查所选 Mac 的连接和系统资源授权。"
+  "widget.summary.error": "请检查所选 Mac 的连接和系统资源授权。",
+  "field.cpuStatus": "CPU 状态",
+  "unit.percent": "{count}%",
+  "unit.milliseconds": "{count} 毫秒",
+  "unit.bytes": {
+    "other": "{count} 字节"
+  },
+  "ui.device.host": "工作区主机",
+  "ui.device.paired": "配对的 Mac",
+  "ui.cpuStatus.collecting": "采集中…",
+  "ui.cpuStatus.ready": "就绪",
+  "ui.cpuStatus.unavailable": "不可用",
+  "ui.pressure.normal": "正常",
+  "ui.pressure.warning": "警告",
+  "ui.pressure.critical": "严重",
+  "ui.pressure.unavailable": "不可用"
 }

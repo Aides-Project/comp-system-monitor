@@ -1,0 +1,11 @@
+[
+  {"connector":"system","operation":"sample","caller":"agent","input":{},"output":{"items":[{"device":"paired","timestamp":"2026-12-23T01:02:03Z","cpuStatus":"ready","cpuPercent":17,"windowMs":5000,"pressure":"warning","volumeAvailableBytes":30000000000,"memoryUsedBytes":2000000000,"memoryTotalBytes":8000000000,"volumeUsedBytes":10000000000}]},"expect":"accept"},
+  {"connector":"system","operation":"sample","caller":"agent","input":{},"output":{"items":[{"device":"host","timestamp":"2026-12-23T01:02:03Z","cpuStatus":"ready","cpuPercent":0,"windowMs":1000,"pressure":"critical","volumeAvailableBytes":0}]},"expect":"accept"},
+  {"connector":"system","operation":"sample","caller":"agent","input":{},"output":{"items":[{"device":"paired","timestamp":"2026-12-23T01:02:03Z","cpuStatus":"collecting","pressure":"unavailable"}]},"expect":"accept"},
+  {"connector":"system","operation":"sample","caller":"agent","input":{},"output":{"items":[]},"expect":"deny"},
+  {"connector":"system","operation":"sample","caller":"agent","input":{},"output":{"items":[{"device":"paired","timestamp":"2026-12-23T01:02:03Z","cpuStatus":"collecting","pressure":"normal","serial":"synthetic"}]},"expect":"deny"},
+  {"connector":"system","operation":"sample","caller":"agent","input":{},"output":{"items":[{"device":"unbound","timestamp":"2026-12-23T01:02:03Z","cpuStatus":"collecting","pressure":"normal"}]},"expect":"deny"},
+  {"connector":"system","operation":"sample","caller":"agent","input":{},"output":{"items":[{"device":"host","cpuStatus":"collecting","pressure":"normal"}]},"expect":"deny"},
+  {"connector":"system","operation":"sample","caller":"agent","input":{"refresh":5},"expect":"deny"},
+  {"connector":"system","operation":"sample","caller":"agent","input":{"history":12},"expect":"deny"}
+]

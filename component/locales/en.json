@@ -12,7 +12,7 @@
   "ui.system.host": "Workspace host",
   "ui.system.paired": "Paired Mac",
   "metric.device": "Mac",
-  "metric.timestamp": "Local time",
+  "metric.timestamp": "Sample time",
   "metric.cpuPercent": "CPU",
   "metric.windowMs": "CPU interval",
   "metric.pressure": "Memory pressure",
@@ -23,7 +23,7 @@
   "source.sample": "System resources",
   "view.overview.name": "Resource overview",
   "view.overview.access": "Latest and recent CPU, memory and startup volume readings for the selected Mac",
-  "view.overview.empty": "Choose an authorized Mac in this Area to see its first sample.",
+  "view.overview.empty": "No sample is available. Check the selected Mac and its system access in this Area.",
   "view.overview.error": "Sampling paused. Check the selected Mac’s connection and system access before retrying.",
   "trend.title": "Recent readings · newest first",
   "trend.interval": "Refreshes every 5 seconds while visible. Shows up to 12 readings from the last 2 minutes.",
@@ -32,5 +32,21 @@
   "widget.summary.name": "System snapshot",
   "widget.summary.access": "Latest CPU usage and memory pressure on the selected Mac",
   "widget.summary.empty": "Select a Mac to see its resources.",
-  "widget.summary.error": "Check this Mac’s connection and system access."
+  "widget.summary.error": "Check this Mac’s connection and system access.",
+  "field.cpuStatus": "CPU status",
+  "unit.percent": "{count}%",
+  "unit.milliseconds": "{count} ms",
+  "unit.bytes": {
+    "one": "{count} byte",
+    "other": "{count} bytes"
+  },
+  "ui.device.host": "Workspace host",
+  "ui.device.paired": "Paired Mac",
+  "ui.cpuStatus.collecting": "Collecting…",
+  "ui.cpuStatus.ready": "Ready",
+  "ui.cpuStatus.unavailable": "Unavailable",
+  "ui.pressure.normal": "Normal",
+  "ui.pressure.warning": "Warning",
+  "ui.pressure.critical": "Critical",
+  "ui.pressure.unavailable": "Unavailable"
 }

@@ -1,8 +1,9 @@
 # System Monitor development
 
 Read the README, manifest, Skill, connector and tests before editing. Use the
-same reviewed full tools commit for both workflows. Keep schema 1, Aides 0.8.0
-or later and host system v1. Run every README check against clean files.
+same reviewed full tools commit for both workflows. Keep schema 1, Aides 0.8.3
+or later and host system v1 plus chatSummary v1. Run every README check against
+clean files.
 
 Keep system.sample a single read with strict empty input. Use only the startup
 slot selected in a native binding. The host owns grants, target checks, cloud
@@ -22,5 +23,7 @@ catalog. A tag, a fork or a matching component ID grants no privileges.
 
 Use presentation 4, one samples data source per page, no actions and no
 package timers. Keep locales/en.json complete. Include the eight dynamic
-ui.system.* keys in translations. Check the Widget target and accessible
+ui.system.* keys in translations. Use `ui.<field>.<enum>` for Chat and keep
+the seven approved fields in overview. Test raw Chat units alongside native
+preformatted readings. Check the Widget target and accessible
 labels in English and Simplified Chinese with narrow widths and large type.

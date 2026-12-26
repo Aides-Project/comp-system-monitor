@@ -53,7 +53,7 @@ try {
   assert(host.token && peer.token && host.deviceID!==peer.deviceID)
   const area=uuid(),second=uuid()
   for (const id of [area,second])await call('areas',{name:'Demo',icon:'book',id},host.token)
-  const api=(action,fields={},sender=host)=>call('components/manage',{action,...(['bind','catalog','page','invoke'].includes(action)?{hostCapabilities:{system:1}}:{}),...fields},sender.token)
+  const api=(action,fields={},sender=host)=>call('components/manage',{action,...(['bind','catalog','page','invoke'].includes(action)?{hostCapabilities:{system:1,chatSummary:1}}:{}),...fields},sender.token)
   const catalog=(id=area)=>api('catalog',{area:id})
   const edit=async(action,fields)=>api(action,{revision:(await catalog()).revision,...fields})
   const {workspaceID,installations}=await catalog()
@@ -117,6 +117,7 @@ try {
     await assert.rejects(promise,/returned (400|403|409)$/)
   }
   await denied(api('page',{...a.view,hostCapabilities:{}}))
+  await denied(api('page',{...a.view,hostCapabilities:{system:1}}))
   await denied(api('page',{...a.view,presentationVersion:3}))
   await denied(invoke(a.view,{area:second}))
   await denied(invoke(a.view,{input:{device:'other'}}))
@@ -177,7 +178,7 @@ try {
     fn(item)
     writeFileSync(target,JSON.stringify(item))
   }
-  mutate('component.json',m=>m.version='1.1.0')
+  mutate('component.json',m=>m.version='1.2.0')
   mutate('connector/system.json',c=>{
     c.operations.push({...c.operations[0],id:'additional',name:'Additional read'})
   })

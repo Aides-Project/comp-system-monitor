@@ -4,6 +4,7 @@ import {execFileSync} from 'node:child_process'
 import {cpSync, mkdtempSync,rmSync,writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
+import connector from '../component/connector/system.json' with {type:'json'}
 import manifest from '../component/component.json' with {type:'json'}
 import view from '../component/views/overview.json' with {type:'json'}
 import widget from '../component/widgets/summary.json' with {type:'json'}
@@ -21,7 +22,7 @@ test('View and Widget each use one managed read, no explicit refresh or writes',
     assert.ok(controls(page).every(c=>['badge','text','table','stat'].includes(c.type)))
     for(const control of controls(page).filter(c=>c.fields)) {
       assert.equal(control.source,'samples')
-      assert.ok(!Object.values(control.columns??{}).some(c=>c.format))
+      if (control.type!=='table') assert.ok(!Object.values(control.columns??{}).some(c=>c.format))
     }
   }
   assert.equal(widget.target,manifest.views[0].id)
@@ -52,4 +53,71 @@ test('Partial translations are discovered without any change to the package mani
     assert.equal(locales.coverage.fr.translated,1)
     assert.ok(locales.coverage.fr.missing.includes('ui.system.collecting'))
     assert.deepEqual(locales.coverage['zh-Hans'].missing,[])
+  })
+
+test('The overview alone projects a single authorized read with no action or refresh',()=>{
+  const [operation]=connector.operations
+  assert.equal(widget.chat,undefined)
+  assert.deepEqual(view.chat,[{
+    mode:'summary',connector:'system',operation:operation.id,layout:'table',
+    fields:['items.device','items.timestamp','items.cpuStatus','items.cpuPercent',
+            'items.windowMs','items.pressure','items.volumeAvailableBytes']
+  }])
+  const columns=controls(view).find(n=>n.type==='table').columns
+  const units={cpuPercent:'percent',windowMs:'milliseconds',volumeAvailableBytes:'bytes'}
+  for(const [field,spec] of Object.entries(columns)){
+    if(!units[field]) assert.equal(spec.format,undefined)
+    else {
+      // An integer percent is already on a 0–100 scale. A percent format
+      // would multiply by 100 again. Page values already include units.
+      assert.equal(spec.format,'decimal')
+      assert.equal(spec.scale,0)
+      assert.equal(spec.unit,'@l10n:unit.'+units[field])
+    }
+  }
+  for (const locale of [en,zh]) {
+    for (const key of ['connector.system.name','source.sample','view.overview.empty','view.overview.error'])
+      assert.ok(locale[key]?.length)
+    for (const path of view.chat[0].fields){
+      const field=path.split('.')[1]
+      const label=columns[field]?.label ?? controls(view).find(n=>n.columns?.[field])?.columns[field].label
+      assert.ok(locale[label?.slice(6) ?? 'field.'+field])
+      const spec=operation.output.properties.items.items.properties[field]
+      for(const value of spec.enum??[]) {
+        assert.ok(locale['ui.'+field+'.'+value])
+        assert.equal(locale['ui.'+field+'.'+value],locale['ui.system.'+value])
+      }
+      if(spec.type==='integer'){
+        const template=locale[columns[field].unit.slice(6)]
+        assert.match(template.other??template,/\{count\}/)
+      }
+    }
+  }
+})
+
+test('CLI rejects invented sample fields, delegation, polling, actions and older hosts',
+  {skip:!process.env.AIDES_COMPONENT_CLI}, t=>{
+    const dir=mkdtempSync(join(tmpdir(),'monitor-chat-'))
+    t.after(()=>rmSync(dir,{recursive:true,force:true}))
+    const root=join(dir,'component')
+    cpSync(new URL('../component/',import.meta.url),root,{recursive:true})
+    const inspect=()=>JSON.parse(execFileSync(process.execPath,
+      [process.env.AIDES_COMPONENT_CLI,'inspect',root,'--json'],{stdio:'pipe'}))
+    const info=inspect()
+    assert.deepEqual(info.hostRequirements,{system:1,chatSummary:1})
+    assert.deepEqual(info.chatPages,['views/overview.json'])
+    const reject=code=>assert.throws(inspect,e=>e.status===1 && JSON.parse(e.stderr).code===code)
+    for(const [patch,code] of [
+      [{fields:['items.serial']},'chat'],[{fields:['items']},'chat'],
+      [{connector:'other'},'dependency'],[{operation:'run'},'dependency'],
+      [{refresh:5},'unknownField'],[{input:{target:'other'}},'unknownField'],
+      [{action:'sample'},'dependency']
+    ]){
+      const chat=[{...view.chat[0],...patch}]
+      writeFileSync(join(root,manifest.views[0].entry),JSON.stringify({...view,chat}))
+      reject(code)
+    }
+    writeFileSync(join(root,manifest.views[0].entry),JSON.stringify(view))
+    writeFileSync(join(root,'component.json'),JSON.stringify({...manifest,minAidesVersion:'0.8.2'}))
+    reject('version')
   })

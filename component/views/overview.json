@@ -125,10 +125,16 @@
           "label": "@l10n:metric.timestamp"
         },
         "cpuPercent": {
-          "label": "@l10n:metric.cpuPercent"
+          "label": "@l10n:metric.cpuPercent",
+          "format": "decimal",
+          "scale": 0,
+          "unit": "@l10n:unit.percent"
         },
         "windowMs": {
-          "label": "@l10n:metric.windowMs"
+          "label": "@l10n:metric.windowMs",
+          "format": "decimal",
+          "scale": 0,
+          "unit": "@l10n:unit.milliseconds"
         },
         "memoryUsedBytes": {
           "label": "@l10n:metric.memoryUsedBytes"
@@ -137,7 +143,10 @@
           "label": "@l10n:metric.pressure"
         },
         "volumeAvailableBytes": {
-          "label": "@l10n:metric.volumeAvailableBytes"
+          "label": "@l10n:metric.volumeAvailableBytes",
+          "format": "decimal",
+          "scale": 0,
+          "unit": "@l10n:unit.bytes"
         }
       }
     },
@@ -152,6 +161,23 @@
     {
       "type": "text",
       "text": "@l10n:trend.units"
+    }
+  ],
+  "chat": [
+    {
+      "mode": "summary",
+      "connector": "system",
+      "operation": "sample",
+      "layout": "table",
+      "fields": [
+        "items.device",
+        "items.timestamp",
+        "items.cpuStatus",
+        "items.cpuPercent",
+        "items.windowMs",
+        "items.pressure",
+        "items.volumeAvailableBytes"
+      ]
     }
   ]
 }

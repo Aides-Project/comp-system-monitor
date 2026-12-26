@@ -10,7 +10,11 @@ processes or change the Mac.
 ## Features
 
 - Ask **Check system resources** for a single reading in Chat. The reply
-  identifies the Mac by role and gives the time in UTC.
+  identifies the Mac by role and gives the time in UTC. The temporary card
+  shows the sample time, CPU status, memory pressure and, when available,
+  CPU percentage, measurement interval and free space in bytes. Expanding
+  the card or reopening Chat never requests another reading. Choose
+  **Open in component** to view the trend on the same authorized binding.
 - Open **Resource overview** to see up to 12 readings from the last two
   minutes, newest first. It refreshes every 5 seconds while visible.
 - Use the **System snapshot** Widget to check CPU usage and memory pressure
@@ -57,7 +61,7 @@ A dash means the value is unavailable. A displayed zero is a measurement.
 
 ## Requirements
 
-Use Aides 0.8.0 or later with the `system` host capability version 1 on
+Use Aides 0.8.3 or later with `system` and `chatSummary` version 1 on
 both client and server. The selected Mac must support system sampling and
 be reachable. Chat requires a configured model. No separate account is needed.
 
@@ -77,7 +81,7 @@ host records follow workspace retention settings.
 
 Use Node.js 24.12+ and set `AIDES_COMPONENT_CLI` to the absolute path of the
 reviewed components checkout's `cli/index.mts`. Pin both workflows to the
-same tools revision with system v1 support and the 0.8.0 compatibility floor.
+same tools revision with Chat summary support and the 0.8.3 compatibility floor.
 Run the local checks below with matching tools before release.
 
 ~~~sh
@@ -86,6 +90,7 @@ do
   node "$AIDES_COMPONENT_CLI" "$check" component || exit 1
 done
 node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json
+node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts-chat.json
 node --test test/*.test.mjs
 node "$AIDES_COMPONENT_CLI" package component dist
 node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
@@ -100,11 +105,11 @@ Check normal, empty, denied and error previews for both pages, then test
 visibility, revocation and device selection in a disposable workspace.
 
 For an opt-in integration check, set `AIDES_DEBUG_SERVER` to the absolute
-path of an isolated debug AidesServer with system v1. Keep
+path of an isolated debug AidesServer with system v1 and chatSummary v1. Keep
 `AIDES_COMPONENT_CLI` set to the matching CLI.
 
 ~~~sh
-node scripts/isolated.mjs dist/system-monitor-1.0.0.zip --wait-for-expiry
+node scripts/isolated.mjs dist/system-monitor-1.1.0.zip --wait-for-expiry
 ~~~
 
 This launches a temporary loopback server. It pairs two synthetic identities,
