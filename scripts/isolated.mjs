@@ -7,12 +7,14 @@ import {cpSync,readFileSync,mkdtempSync,realpathSync,rmSync,writeFileSync} from 
 import {createServer} from 'node:net'
 import {tmpdir} from 'node:os'
 import {isAbsolute,join} from 'node:path'
+import {pathToFileURL} from 'node:url'
 import {setTimeout as delay} from 'node:timers/promises'
 
 const executable=process.env.AIDES_DEBUG_SERVER
 const cli=process.env.AIDES_COMPONENT_CLI
 const file=process.argv[2]
 assert(executable && isAbsolute(executable) && cli && isAbsolute(cli) && file)
+const {planWidgetPlacement,checkWidgetPlacement}=await import(new URL('./lib/isolated.mts',pathToFileURL(cli)))
 const verified=JSON.parse(execFileSync(process.execPath,[cli,'verify',file,file+'.sha256','--json']))
 assert(verified.ok && verified.id==='system-monitor')
 const zip=readFileSync(file).toString('base64')
@@ -81,16 +83,27 @@ try {
     await edit('join',{area,workspaceID,installation,generation})
     async function bind(kind,entry,fields){
       await edit('bind',{binding:{area,installation,kind,entry,enabled:true,...fields}})
-      const row=(await catalog(area)).bindings.find(b=>b.kind===kind && b.entry===entry && b.area===area)
+      const snapshot=await catalog(area)
+      const row=snapshot.bindings.find(b=>b.kind===kind && b.entry===entry && b.area===area)
       assert(row?.enabled)
-      return row
+      return {row,snapshot}
     }
-    const device=await bind('connector','system',{resources:['startup:'+client.deviceID+':'+grant],operations:['sample']})
+    const {row:device}=await bind('connector','system',{resources:['startup:'+client.deviceID+':'+grant],operations:['sample']})
     const source={connector:device.id}
     await bind('skill','report',source)
     async function page(kind,entry){
-      const surface=await bind(kind,entry,source)
+      const {row:surface,snapshot}=await bind(kind,entry,source)
       const request={area,binding:surface.id,version:surface.version,presentationVersion:4}
+      if(kind==='widget'){
+        const placement=planWidgetPlacement(snapshot,surface,uuid())
+        if(placement){
+          await assert.rejects(api('page',request,peer),/page returned 403$/)
+          await assert.rejects(invoke(request,{},peer),/invoke returned 403$/)
+          const receipt=await api('widgetLayout',placement)
+          checkWidgetPlacement(await catalog(area),placement,receipt)
+          console.log('Hidden Widget denied page and sampling until verified dashboard placement')
+        }
+      }
       const {page}=await api('page',request,peer)
       assert.equal(page.presentationVersion,4)
       assert.equal(page.widgetPresentation,undefined)
