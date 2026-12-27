@@ -22,7 +22,7 @@ jobs:
       (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     permissions:
       contents: write
-    uses: Aides-Project/components/.github/workflows/showcase-component.yml@fb38dca1f923a86fb6eb452a2a873de701b58a26
+    uses: Aides-Project/components/.github/workflows/showcase-component.yml@cf142bb6c7416e5f115cbe1527864da27f04f035
     with:
       apply: ${{ github.event_name == 'schedule' || inputs.apply == true }}
       version: ${{ inputs.version || '' }}
