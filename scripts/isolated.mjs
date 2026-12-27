@@ -132,18 +132,39 @@ try {
   await denied(invoke(a.view,{input:{device:'other'}}))
   await denied(invoke(a.view,{operation:'write'}))
   await denied(invoke(a.view,{readOnly:false}))
-  await edit('areaEnabled',{workspaceID,area,enabled:false})
-  await denied(invoke(a.view))
-  await edit('areaEnabled',{workspaceID,area,enabled:true})
-  await denied(invoke(a.view))
-  const fresh=await catalog()
-  for(const surface of [a.view,a.widget]){
-    const version=fresh.bindings.find(b=>b.id===surface.binding).version
-    assert(version>surface.version)
-    surface.version=version
+  const before=await catalog()
+  assert.equal(before.componentsAlwaysOn,1)
+  for (const enabled of [false,true]){
+    await assert.rejects(edit('areaEnabled',{workspaceID,area,enabled}),/areaEnabled returned 409$/)
+    await assert.rejects(edit('componentEnabled',{workspaceID,area,installation,generation,enabled}),
+      /componentEnabled returned 409$/)
   }
-  assert.equal((await invoke(a.view)).length,1)
-  console.log('Rejected unsupported clients, cross-Area reuse, target override, writes and disabled Area')
+  const after=await catalog()
+  assert.equal(after.revision,before.revision)
+  assert.deepEqual(after.bindings,before.bindings)
+  assert.equal(after.areaEnabled,true)
+  console.log('Rejected unsupported clients, cross-Area reuse, target override, writes and retired switches')
+  for(const [kind,entry,other] of [['view','overview',a.widget],['widget','summary',a.view]]){
+    const surface=a[kind]
+    for(const enabled of [false,true]){
+      const id=surface.binding
+      await edit('bind',{binding:{area,installation,kind,entry,id,version:surface.version,connector:a.device.id,enabled}})
+      const updated=(await catalog()).bindings.find(row=>row.id===id)
+      assert.equal(updated.enabled,enabled)
+      assert(updated.version>surface.version)
+      await denied(invoke(surface)) // Previous versions cannot be replayed.
+      surface.version=updated.version
+      if(enabled){
+        const readings=await invoke(surface,{},peer)
+        assert.equal(readings.length,1)
+        assert.equal(readings[0].device,'host')
+      } else {
+        await denied(invoke(surface,{},peer))
+        assert.equal((await invoke(other))[0].device,'host')
+      }
+    }
+  }
+  console.log('Independent View and Widget toggles, stale version denial and paired client reads')
   const poll=(systemDelivery)=>call('device-files',{workspace:workspaceID,action:'poll',systemDelivery},peer.token)
   assert(!(await poll()).systemProbe)
   const task=invoke(b.view)

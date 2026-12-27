@@ -32,7 +32,7 @@ and Simplified Chinese. English is the fallback.
 ## Getting started
 
 1. Install System Monitor from the official signed Aides catalog. Add it
-   to an Area and enable components there.
+   to an Area. You can turn individual features on or off in its settings.
 2. On the Mac you want to check, enable system resource access in
    **Settings → Devices**. File access can stay off.
 3. In the Area, bind **Selected Mac** to that device and enable the
@@ -117,7 +117,9 @@ node scripts/isolated.mjs dist/system-monitor-1.1.0.zip --wait-for-expiry
 
 This launches a temporary loopback server. It pairs two synthetic identities,
 reads aggregate system counters on the local Mac, supplies synthetic readings
-for the peer and uses no file grants. It verifies replay denial, an unanswered
+for the peer and uses no file grants. It checks that retired pause requests
+fail and the overview and Widget can be turned off independently. It also
+verifies replay denial, an unanswered
 probe, revoked and renewed grants, a failed install, and disabled bindings
 after a local test upgrade and rollback. The expiry option additionally waits
 for the peer registration to become stale. No signed catalog is contacted.
