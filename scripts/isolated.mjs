@@ -179,7 +179,7 @@ try {
     writeFileSync(target,JSON.stringify(item))
   }
   mutate('component.json',m=>m.version='1.2.0')
-  mutate('connector/system.json',c=>{
+  mutate('connectors/system.json',c=>{
     c.operations.push({...c.operations[0],id:'additional',name:'Additional read'})
   })
   const pkg=JSON.parse(execFileSync(process.execPath,[cli,'package',copy,dir,'--json']))

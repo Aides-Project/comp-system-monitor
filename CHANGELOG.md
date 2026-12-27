@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Upgrade
+
+- This source build requires Aides 0.8.6 or later for the new `connectors/`
+  package path. Device bindings and permissions are unchanged.
+- 当前开发版使用新的 `connectors/` 目录，要求 Aides 0.8.6 或更高版本，设备绑定和权限不变。
+
 ## 1.1.0
 
 ### Added

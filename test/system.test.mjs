@@ -5,11 +5,11 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {execFileSync} from 'node:child_process'
 import manifest from '../component/component.json' with {type:'json'}
-import connector from '../component/connector/system.json' with {type:'json'}
+import connector from '../component/connectors/system.json' with {type:'json'}
 import cases from './fixtures/contracts.json' with {type:'json'}
 
 test('Only a bound startup device can be sampled with no arguments', () => {
-  assert.equal(manifest.minAidesVersion, '0.8.3')
+  assert.equal(manifest.minAidesVersion, '0.8.6')
   assert.deepEqual(Object.keys(connector).sort(), ['operations', 'resources'])
   assert.deepEqual(connector.resources,[{id:'startup',type:'device'}])
   assert.equal(connector.operations.length,1)
@@ -46,7 +46,7 @@ test('Packaging blocks unsupported versions, missing scope, expanded callers and
     t.after(()=>rmSync(dir,{recursive:true,force:true}))
     const root=join(dir,'component')
     cpSync(new URL('../component/',import.meta.url),root,{recursive:true})
-    const path=join(root,'connector/system.json')
+    const path=join(root,'connectors/system.json')
     const edits=[
       op=>op.execution.version=2,
       op=>op.resources=[],

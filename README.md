@@ -61,7 +61,7 @@ A dash means the value is unavailable. A displayed zero is a measurement.
 
 ## Requirements
 
-Use Aides 0.8.3 or later with `system` and `chatSummary` version 1 on
+Use Aides 0.8.6 or later with `system` and `chatSummary` version 1 on
 both client and server. The selected Mac must support system sampling and
 be reachable. Chat requires a configured model. No separate account is needed.
 
@@ -81,7 +81,7 @@ host records follow workspace retention settings.
 
 Use Node.js 24.12+ and set `AIDES_COMPONENT_CLI` to the absolute path of the
 reviewed components checkout's `cli/index.mts`. Pin both workflows to the
-same tools revision with Chat summary support and the 0.8.3 compatibility floor.
+same tools revision with Chat summary support and the 0.8.6 compatibility floor.
 Run the local checks below with matching tools before release.
 
 ~~~sh
