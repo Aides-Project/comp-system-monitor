@@ -19,7 +19,10 @@ processes or change the Mac.
   minutes, newest first. It refreshes every 5 seconds while visible.
 - Use the **System snapshot** Widget to check CPU usage and memory pressure
   every 15 seconds while visible. Open the overview from the Widget for
-  more detail.
+  more detail. In **Edit widgets**, choose small, medium (default) or large.
+  The preview uses fixed examples and never samples a Mac.
+- 在「编辑小组件」中为「系统快照」选择小号、中号（默认）或大号。预览只使用
+  示例，不会读取 Mac。将小组件添加到仪表盘后，只有获得授权且小组件可见时才会采样。
 
 The host stops refreshing a page when you hide it, an error occurs or
 access is revoked. The trend is temporary. A reading can remain in memory
@@ -61,7 +64,7 @@ A dash means the value is unavailable. A displayed zero is a measurement.
 
 ## Requirements
 
-Use Aides 0.8.6 or later with `system` and `chatSummary` version 1 on
+Use Aides 0.8.6 or later with `system`, `chatSummary` and `widgetPresentation` v1 on
 both client and server. The selected Mac must support system sampling and
 be reachable. Chat requires a configured model. No separate account is needed.
 
@@ -81,7 +84,7 @@ host records follow workspace retention settings.
 
 Use Node.js 24.12+ and set `AIDES_COMPONENT_CLI` to the absolute path of the
 reviewed components checkout's `cli/index.mts`. Pin both workflows to the
-same tools revision with Chat summary support and the 0.8.6 compatibility floor.
+same tools revision with Chat summary and Widget presentation support for Aides 0.8.6.
 Run the local checks below with matching tools before release.
 
 ~~~sh
@@ -105,7 +108,7 @@ Check normal, empty, denied and error previews for both pages, then test
 visibility, revocation and device selection in a disposable workspace.
 
 For an opt-in integration check, set `AIDES_DEBUG_SERVER` to the absolute
-path of an isolated debug AidesServer with system v1 and chatSummary v1. Keep
+path of an isolated debug AidesServer with system, chatSummary and widgetPresentation v1. Keep
 `AIDES_COMPONENT_CLI` set to the matching CLI.
 
 ~~~sh

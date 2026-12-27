@@ -2,7 +2,7 @@
 
 Read the README, manifest, Skill, connector and tests before editing. Use the
 same reviewed full tools commit for both workflows. Keep schema 1, Aides 0.8.6
-or later and host system v1 plus chatSummary v1. Run every README check against
+or later and host system, chatSummary and widgetPresentation v1. Run every README check against
 clean files.
 
 Keep system.sample a single read with strict empty input. Use only the startup

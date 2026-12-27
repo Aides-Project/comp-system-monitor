@@ -29,6 +29,8 @@
   "trend.interval": "Refreshes every 5 seconds while visible. Shows up to 12 readings from the last 2 minutes.",
   "trend.help": "CPU is the average over the interval shown. The first reading or a wake from sleep may need another sample. A dash means unavailable.",
   "trend.units": "Memory used is an estimate. The startup data volume shares available space with other APFS volumes. 1 GB = 1,000,000,000 bytes.",
+  "widget.summary.sample.cpu": "23%",
+  "widget.summary.sample.time": "09:41:15",
   "widget.summary.name": "System snapshot",
   "widget.summary.access": "Latest CPU usage and memory pressure on the selected Mac",
   "widget.summary.empty": "Select a Mac to see its resources.",

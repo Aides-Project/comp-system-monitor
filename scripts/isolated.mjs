@@ -53,8 +53,9 @@ try {
   assert(host.token && peer.token && host.deviceID!==peer.deviceID)
   const area=uuid(),second=uuid()
   for (const id of [area,second])await call('areas',{name:'Demo',icon:'book',id},host.token)
-  const api=(action,fields={},sender=host)=>call('components/manage',{action,...(['bind','catalog','page','invoke'].includes(action)?{hostCapabilities:{system:1,chatSummary:1}}:{}),...fields},sender.token)
-  const catalog=(id=area)=>api('catalog',{area:id})
+  const hostCapabilities={system:1,chatSummary:1,widgetPresentation:1}
+  const api=(action,fields={},sender=host)=>call('components/manage',{action,...(['bind','catalog','page','invoke'].includes(action)?{hostCapabilities}:{}),...fields},sender.token)
+  const catalog=(id=area)=>api('catalog',{area:id,localeCapability:3})
   const edit=async(action,fields)=>api(action,{revision:(await catalog()).revision,...fields})
   const {workspaceID,installations}=await catalog()
   assert(workspaceID && !installations.length)
@@ -69,6 +70,13 @@ try {
   const registered=performance.now()
   const {installation,generation}=await edit('install',{zip})
   assert(installation && generation)
+  const [installed]=(await catalog()).installations
+  assert.deepEqual(installed.hostRequirements,hostCapabilities)
+  const {size,widgetPresentation}=JSON.parse(readFileSync(new URL('../component/widgets/summary.json',import.meta.url)))
+  assert.deepEqual(installed.widgetTemplates.summary,{size,widgetPresentation})
+  const legacy=await api('catalog',{area,localeCapability:3,hostCapabilities:{system:1,chatSummary:1}})
+  assert.equal(legacy.installations[0].widgetTemplates,undefined)
+  assert.equal(legacy.installations[0].incompatible,false)
   async function setup(area,client,grant){
     await edit('join',{area,workspaceID,installation,generation})
     async function bind(kind,entry,fields){
@@ -85,6 +93,7 @@ try {
       const request={area,binding:surface.id,version:surface.version,presentationVersion:4}
       const {page}=await api('page',request,peer)
       assert.equal(page.presentationVersion,4)
+      assert.equal(page.widgetPresentation,undefined)
       assert.equal(page.dataSources[0].operation,'sample')
       return request
     }

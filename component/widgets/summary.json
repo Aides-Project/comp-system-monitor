@@ -1,6 +1,23 @@
 {
   "presentationVersion": 4,
   "title": "@l10n:widget.summary.name",
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": {"maxRows": 1},
+      "medium": {"maxRows": 3},
+      "large": {"maxRows": 6}
+    },
+    "sample": {
+      "rows": [
+        {"title": "@l10n:metric.cpuPercent", "value": "@l10n:widget.summary.sample.cpu"},
+        {"title": "@l10n:metric.pressure", "value": "@l10n:ui.system.normal"},
+        {"title": "@l10n:metric.timestamp", "value": "@l10n:widget.summary.sample.time"},
+        {"title": "@l10n:metric.device", "value": "@l10n:ui.system.paired"}
+      ]
+    }
+  },
   "target": "overview",
   "accessibility": "@l10n:widget.summary.access",
   "emptyState": "@l10n:widget.summary.empty",

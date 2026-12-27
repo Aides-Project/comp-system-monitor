@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Added
+
+- Preview System snapshot in three sizes in English or Simplified Chinese.
+  The preview uses synthetic readings and requires no device access.
+- 系统快照支持中英文三档尺寸预览，使用合成读数，无需访问设备。
+
 ### Upgrade
 
 - This source build requires Aides 0.8.6 or later for the new `connectors/`

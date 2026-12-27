@@ -28,6 +28,26 @@ test('View and Widget each use one managed read, no explicit refresh or writes',
   assert.equal(widget.target,manifest.views[0].id)
   assert.deepEqual(controls(widget).flatMap(c=>c.fields),['device','timestamp','cpuPercent','pressure'])
 })
+test('System snapshot previews localized static readings in three sizes',()=>{
+  assert.equal(widget.size,'medium')
+  assert.equal(view.widgetPresentation,undefined)
+  const {version,variants,sample}=widget.widgetPresentation
+  assert.equal(version,1)
+  assert.deepEqual(variants,{small:{maxRows:1},medium:{maxRows:3},large:{maxRows:6}})
+  for (const dict of [en,zh]){
+    const local=key=>{
+      assert.match(key,/^@l10n:/)
+      return dict[key.slice(6)]
+    }
+    const readings=sample.rows.map(({title,value})=>[local(title),local(value)])
+    assert.deepEqual(readings,[
+      [dict['metric.cpuPercent'],'23%'],
+      [dict['metric.pressure'],dict['ui.system.normal']],
+      [dict['metric.timestamp'],'09:41:15'],
+      [dict['metric.device'],dict['ui.system.paired']]
+    ])
+  }
+})
 test('Overview includes the CPU interval, both capacities and a timestamped trend',()=>{
   const nodes=controls(view)
   assert.deepEqual(nodes.filter(n=>n.type==='stat').flatMap(c=>c.fields),
@@ -104,7 +124,7 @@ test('CLI rejects invented sample fields, delegation, polling, actions and older
     const inspect=()=>JSON.parse(execFileSync(process.execPath,
       [process.env.AIDES_COMPONENT_CLI,'inspect',root,'--json'],{stdio:'pipe'}))
     const info=inspect()
-    assert.deepEqual(info.hostRequirements,{system:1,chatSummary:1})
+    assert.deepEqual(info.hostRequirements,{system:1,chatSummary:1,widgetPresentation:1})
     assert.deepEqual(info.chatPages,['views/overview.json'])
     const reject=code=>assert.throws(inspect,e=>e.status===1 && JSON.parse(e.stderr).code===code)
     for(const [patch,code] of [
